@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Data Diri Siswa - SD Inpres Maccini Sombala 1</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #FFFCCF;
+      margin: 0;
+      padding: 0;
+    }
+
+    .form-container {
+      width: 600px;
+      margin: 50px auto;
+      background-color: #F8AE84;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      padding: 30px 40px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #446B42;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      color: #446B42;
+      font-weight: 600;
+      margin-top: 15px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #446B42;
+      border-radius: 8px;
+      background-color: #FFFCCF;
+      font-size: 14px;
+      margin-top: 5px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #F8AE84;
+      background-color: #fff;
+    }
+
+    .btn-submit {
+      background-color: #446B42;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-top: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+      background-color: #355633;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #446B42;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Form Data Diri Siswa</h2>
+
+    <form id="dataForm">
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap">
+      <div id="namaError" class="error"></div>
+
+      <label for="nisn">NISN</label>
+      <input type="text" id="nisn" name="nisn" placeholder="Masukkan NISN (10 digit)">
+      <div id="nisnError" class="error"></div>
+
+      <label for="kelas">Kelas</label>
+      <select id="kelas" name="kelas">
+        <option value="">-- Pilih Kelas --</option>
+        <option value="1">Kelas 1</option>
+        <option value="2">Kelas 2</option>
+        <option value="3">Kelas 3</option>
+        <option value="4">Kelas 4</option>
+        <option value="5">Kelas 5</option>
+        <option value="6">Kelas 6</option>
+      </select>
+      <div id="kelasError" class="error"></div>
+
+      <label for="jk">Jenis Kelamin</label>
+      <select id="jk" name="jk">
+        <option value="">-- Pilih Jenis Kelamin --</option>
+        <option value="Laki-laki">Laki-laki</option>
+        <option value="Perempuan">Perempuan</option>
+      </select>
+      <div id="jkError" class="error"></div>
+
+      <label for="ttl">Tempat, Tanggal Lahir</label>
+      <input type="text" id="ttl" name="ttl" placeholder="Contoh: Makassar, 12 Januari 2015">
+      <div id="ttlError" class="error"></div>
+
+      <label for="alamat">Alamat Lengkap</label>
+      <textarea id="alamat" name="alamat" rows="3" placeholder="Masukkan alamat lengkap siswa"></textarea>
+      <div id="alamatError" class="error"></div>
+
+      <label for="email">Email Orang Tua</label>
+      <input type="email" id="email" name="email" placeholder="contoh@email.com">
+      <div id="emailError" class="error"></div>
+
+      <label for="telp">Nomor Telepon Orang Tua</label>
+      <input type="text" id="telp" name="telp" placeholder="08xxxxxxxxxx">
+      <div id="telpError" class="error"></div>
+
+      <button type="submit" class="btn-submit">Kirim Data</button>
+    </form>
+
+    <div class="footer">© 2025 SD Inpres Maccini Sombala 1</div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $("#dataForm").on("submit", function(event) {
+        event.preventDefault();
+        $(".error").text("");
+
+        let nama = $("#nama").val().trim();
+        let nisn = $("#nisn").val().trim();
+        let kelas = $("#kelas").val();
+        let jk = $("#jk").val();
+        let ttl = $("#ttl").val().trim();
+        let alamat = $("#alamat").val().trim();
+        let email = $("#email").val().trim();
+        let telp = $("#telp").val().trim();
+        let isValid = true;
+
+        if (nama === "") {
+          $("#namaError").text("Nama tidak boleh kosong");
+          isValid = false;
+        }
+
+        if (nisn === "") {
+          $("#nisnError").text("NISN wajib diisi");
+          isValid = false;
+        } else if (!/^\d{10}$/.test(nisn)) {
+          $("#nisnError").text("NISN harus 10 digit angka");
+          isValid = false;
+        }
+
+        if (kelas === "") {
+          $("#kelasError").text("Silakan pilih kelas");
+          isValid = false;
+        }
+
+        if (jk === "") {
+          $("#jkError").text("Silakan pilih jenis kelamin");
+          isValid = false;
+        }
+
+        if (ttl === "") {
+          $("#ttlError").text("Tempat, tanggal lahir wajib diisi");
+          isValid = false;
+        }
+
+        if (alamat === "") {
+          $("#alamatError").text("Alamat wajib diisi");
+          isValid = false;
+        }
+
+        if (email === "") {
+          $("#emailError").text("Email wajib diisi");
+          isValid = false;
+        } else if (!/^[^@]+@[^@]+\.[a-zA-Z]{2,}$/.test(email)) {
+          $("#emailError").text("Format email tidak valid");
+          isValid = false;
+        }
+
+        if (telp === "") {
+          $("#telpError").text("Nomor telepon wajib diisi");
+          isValid = false;
+        } else if (!/^08\d{8,11}$/.test(telp)) {
+          $("#telpError").text("Nomor telepon tidak valid (gunakan format 08...)");
+          isValid = false;
+        }
+
+        if (isValid) {
+          alert("Data siswa berhasil dikirim!\nTerima kasih sudah mengisi data, " + nama + " 🎉");
+          // Tambahkan redirect ke halaman lain jika perlu
+          // window.location.href = "sukses.html";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

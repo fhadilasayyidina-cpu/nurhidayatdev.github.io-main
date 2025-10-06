@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pendaftaran Ekskul Futsal - SD Inpres Maccini Sombala 1</title>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #fffccf; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 400px;
+      border-top: 10px solid #446b42; 
+    }
+
+    h2 {
+      text-align: center;
+      color: #446b42;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #446b42;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: 2px solid #f8ae84; 
+      border-radius: 8px;
+      margin-top: 5px;
+      background-color: #fffccf; 
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #446b42;
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .btn {
+      margin-top: 20px;
+      width: 100%;
+      background: #446b42;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #2f4c2e;
+    }
+
+    .error {
+      color: #d62828;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .footer-text {
+      text-align: center;
+      font-size: 13px;
+      color: #555;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h2>Pendaftaran Ekskul Futsal</h2>
+    <form id="formPendaftaran">
+      
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" name="nama">
+      <span class="error" id="errorNama"></span>
+
+      <label for="kelas">Kelas</label>
+      <select id="kelas" name="kelas">
+        <option value="">-- Pilih Kelas --</option>
+        <option value="4">Kelas 4</option>
+        <option value="5">Kelas 5</option>
+        <option value="6">Kelas 6</option>
+      </select>
+      <span class="error" id="errorKelas"></span>
+
+      <label for="jenis_kelamin">Jenis Kelamin</label>
+      <select id="jenis_kelamin" name="jenis_kelamin">
+        <option value="">-- Pilih Jenis Kelamin --</option>
+        <option value="Laki-laki">Laki-laki</option>
+        <option value="Perempuan">Perempuan</option>
+      </select>
+      <span class="error" id="errorJK"></span>
+
+      <label for="no_hp">Nomor HP Orang Tua</label>
+      <input type="text" id="no_hp" name="no_hp" placeholder="0812xxxxxxxx">
+      <span class="error" id="errorHP"></span>
+
+      <label for="email">Email (opsional)</label>
+      <input type="text" id="email" name="email" placeholder="contoh@email.com">
+      <span class="error" id="errorEmail"></span>
+
+      <button type="submit" class="btn">Daftar Sekarang</button>
+    </form>
+    <div class="footer-text">SD Inpres Maccini Sombala 1 © 2025</div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $("#formPendaftaran").submit(function(e) {
+        e.preventDefault();
+        let valid = true;
+
+        $(".error").text("");
+
+        let nama = $("#nama").val().trim();
+        let kelas = $("#kelas").val();
+        let jk = $("#jenis_kelamin").val();
+        let no_hp = $("#no_hp").val().trim();
+        let email = $("#email").val().trim();
+
+        if (nama === "") {
+          $("#errorNama").text("Nama harus diisi!");
+          valid = false;
+        }
+
+        if (kelas === "") {
+          $("#errorKelas").text("Silakan pilih kelas!");
+          valid = false;
+        }
+
+        if (jk === "") {
+          $("#errorJK").text("Pilih jenis kelamin!");
+          valid = false;
+        }
+
+        let regexHP = /^[0-9]{10,13}$/;
+        if (!regexHP.test(no_hp)) {
+          $("#errorHP").text("Nomor HP tidak valid (hanya angka, 10–13 digit)!");
+          valid = false;
+        }
+
+        if (email !== "") {
+          let regexEmail = /^[^@]+@[^@]+\.[a-zA-Z]{2,}$/;
+          if (!regexEmail.test(email)) {
+            $("#errorEmail").text("Format email tidak valid!");
+            valid = false;
+          }
+        }
+
+        if (valid) {
+          alert("✅ Pendaftaran berhasil! Terima kasih sudah mendaftar ekskul futsal.");
+          $("#formPendaftaran")[0].reset();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
